@@ -30,6 +30,37 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ============ SCROLL REVEAL ============ */
+  // Cada sección entra con un ritmo propio para que el scroll tenga más vida.
+  const revealPatterns = [
+    ['.services .section-head', 'reveal-from-left'],
+    ['.services .service-card', 'reveal-from-bottom'],
+    ['.services .services-extra', 'reveal-from-right'],
+    ['.erp-teaser .erp-text', 'reveal-from-left'],
+    ['.promo .section-head', 'reveal-from-top'],
+    ['.promo .promo-player', 'reveal-zoom'],
+    ['.inventory .section-head', 'reveal-from-right'],
+    ['.inventory .inv-stage', 'reveal-from-bottom'],
+    ['.inventory .inv-feature', 'reveal-from-bottom'],
+    ['.projects .section-head', 'reveal-from-left'],
+    ['.projects .logo-strip', 'reveal-from-right'],
+    ['.projects .case-card', 'reveal-from-bottom'],
+    ['.blog-preview .section-head', 'reveal-from-right'],
+    ['.blog-preview .blog-card', 'reveal-from-bottom'],
+    ['.about .about-text', 'reveal-from-left'],
+    ['.about .mv-card', 'reveal-from-right'],
+    ['.faq .section-head', 'reveal-from-left'],
+    ['.faq .faq-item', 'reveal-from-right'],
+    ['.contact .contact-text', 'reveal-from-left'],
+    ['.contact .contact-form', 'reveal-from-right']
+  ];
+  revealPatterns.forEach(([selector, effect]) => {
+    document.querySelectorAll(selector).forEach((el, index) => {
+      el.dataset.reveal = '';
+      el.classList.add(effect);
+      if (index > 0) el.classList.add(`delay-${Math.min(index, 3)}`);
+    });
+  });
+
   const revealEls = document.querySelectorAll('[data-reveal]');
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -38,8 +69,19 @@ document.addEventListener('DOMContentLoaded', () => {
         revealObserver.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.15 });
+  }, { threshold: 0.01, rootMargin: '0px 0px 100px 0px' });
   revealEls.forEach(el => revealObserver.observe(el));
+  document.documentElement.classList.add('reveal-ready');
+
+  // Salvaguarda: si una transición no recibe el aviso del navegador, muestra
+  // cualquier contenido que ya esté dentro del área visible.
+  window.setTimeout(() => {
+    revealEls.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      const inViewport = rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
+      if (inViewport && !el.classList.contains('is-visible')) el.classList.add('is-visible');
+    });
+  }, 1200);
 
   /* ============ ACORDEÓN DE PROYECTOS ============ */
   const accItems = document.querySelectorAll('.acc-item');
@@ -267,86 +309,9 @@ document.addEventListener('DOMContentLoaded', () => {
     io.observe(container);
   }      
 
-  /* ============ FUNCION NUEVA: TUNEL DE LINEAS CONVERGENTES ============ */
-  function initTunnelCanvas(canvas) {
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    let width, height, cx, cy, spokes, dots, maxR;
-    const container = canvas.parentElement;
-    const COLOR = '62,209,255';
-
-    function resize() {
-      width = canvas.width = container.offsetWidth * devicePixelRatio;
-      height = canvas.height = container.offsetHeight * devicePixelRatio;
-      canvas.style.width = container.offsetWidth + 'px';
-      canvas.style.height = container.offsetHeight + 'px';
-      cx = width / 2;
-      cy = height / 2;
-      maxR = Math.hypot(width, height) / 2;
-      const spokeCount = container.offsetWidth < 760 ? 26 : 48;
-      spokes = Array.from({ length: spokeCount }, (_, i) => (i / spokeCount) * Math.PI * 2);
-      dots = spokes.map(angle => ({
-        angle,
-        r: Math.random() * maxR,
-        speed: (0.55 + Math.random() * 0.85) * devicePixelRatio
-      }));
-    }
-
-    function tick() {
-      ctx.clearRect(0, 0, width, height);
-
-      // lineas radiales tenues (la "rejilla")
-      for (const angle of spokes) {
-        const x2 = cx + Math.cos(angle) * maxR * 1.5;
-        const y2 = cy + Math.sin(angle) * maxR * 1.5;
-        ctx.strokeStyle = `rgba(${COLOR}, 0.07)`;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.lineTo(x2, y2);
-        ctx.stroke();
-      }
-
-      // puntos que viajan del centro hacia afuera
-      for (const d of dots) {
-        d.r += d.speed;
-        if (d.r > maxR) d.r = 0;
-        const x = cx + Math.cos(d.angle) * d.r;
-        const y = cy + Math.sin(d.angle) * d.r;
-        const fade = 1 - d.r / maxR;
-        ctx.save();
-        ctx.shadowBlur = 8 * devicePixelRatio;
-        ctx.shadowColor = `rgba(${COLOR}, ${fade})`;
-        ctx.beginPath();
-        ctx.arc(x, y, 2 * devicePixelRatio, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${fade * 0.9})`;
-                ctx.fill();
-        ctx.restore();
-      }
-    }
-
-    resize();
-    window.addEventListener('resize', resize);
-
-    let rafId = null, running = false, lastFrame = 0;
-    const frameInterval = 1000 / 30;
-    function loop(ts){
-      if (ts - lastFrame >= frameInterval) { tick(); lastFrame = ts; }
-      rafId = requestAnimationFrame(loop);
-    }
-    function start(){ if (!running) { running = true; loop(0); } }
-    function stop(){ running = false; if (rafId) cancelAnimationFrame(rafId); }
-
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(entry => { entry.isIntersecting ? start() : stop(); });
-    }, { threshold: 0 });
-    io.observe(container);
-  }
-
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (!reduceMotion) {
-    initTunnelCanvas(document.getElementById('nexusCanvas'));
     initNetworkCanvas(document.getElementById('footerCanvas'));
   }
 
