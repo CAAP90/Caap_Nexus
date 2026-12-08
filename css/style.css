@@ -1745,3 +1745,12 @@ button{ font-family:inherit; cursor:pointer; }
   .hero .btn-primary{ box-shadow:0 8px 22px -10px rgba(42,120,255,.55); }
   .header-snake{ display:none !important; }
 }
+/* Efectos móviles controlados: nieve lenta y un solo recorrido de Santa */
+@media (max-width:760px){
+  .hero::before{ opacity:.24; animation:holidaySnowMobile 34s linear infinite !important; }
+  .holiday-sleigh{ left:-195px; right:auto; animation:santaFlight 38s linear 1s infinite !important; }
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){
+  .hero::before,.holiday-sleigh{ animation:none !important; }
+  .holiday-sleigh{ left:auto; right:4vw; }
+}
