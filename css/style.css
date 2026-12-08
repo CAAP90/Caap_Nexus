@@ -1731,3 +1731,17 @@ button{ font-family:inherit; cursor:pointer; }
   .hero .btn-primary{ animation:none; }
   .hero .signature-line,.hero .eyebrow-dot::after{ animation:none; }
 }
+/* Estabilización estricta del hero en teléfonos */
+@media (max-width:760px){
+  .hero *, .hero *::before, .hero *::after, .hero::before, .hero::after{
+    animation:none !important;
+    transition:none !important;
+  }
+  .hero [data-reveal]{ opacity:1 !important; transform:none !important; filter:none !important; }
+  .hero::before{ opacity:.2; }
+  .hero-blob,.hero-content::before{ display:none !important; }
+  .holiday-sleigh{ animation:none !important; filter:none !important; }
+  .hero-title .accent-grad{ background-size:100% 100%; background-position:50% 50%; filter:none; }
+  .hero .btn-primary{ box-shadow:0 8px 22px -10px rgba(42,120,255,.55); }
+  .header-snake{ display:none !important; }
+}
