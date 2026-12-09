@@ -1754,3 +1754,27 @@ button{ font-family:inherit; cursor:pointer; }
   .hero::before,.holiday-sleigh{ animation:none !important; }
   .holiday-sleigh{ left:auto; right:4vw; }
 }
+/* Ajuste visible de efectos en móvil */
+@media (max-width:760px){
+  .hero::before{
+    opacity:.42;
+    background-size:145px 155px,220px 235px;
+    animation:holidaySnowMobileActive 18s linear infinite !important;
+  }
+  @keyframes holidaySnowMobileActive{
+    to{ background-position:45px 230px,115px 310px; }
+  }
+  .holiday-sleigh{
+    left:-195px; right:auto; width:min(160px,38vw);
+    animation:santaMobileFlight 22s linear .3s infinite !important;
+  }
+  @keyframes santaMobileFlight{
+    0%{ transform:translate3d(0,0,0); }
+    12%{ transform:translate3d(200px,-3px,0); }
+    70%,100%{ transform:translate3d(calc(100vw + 200px),0,0); }
+  }
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){
+  .hero::before{ opacity:.3; animation:none !important; }
+  .holiday-sleigh{ animation:none !important; left:auto; right:4vw; width:min(160px,38vw); }
+}
