@@ -106,7 +106,9 @@ button{ font-family:inherit; cursor:pointer; }
   display:flex; align-items:center; justify-content:space-between;
 }
 .brand{ display:flex; align-items:center; gap:10px; }
+.brand-mark-wrap{ position:relative; display:block; flex:0 0 auto; }
 .brand-mark{ width:48px; height:48px; border-radius:10px; object-fit:cover; }
+.holiday-hat{ position:absolute; z-index:2; top:-14px; left:-2px; display:block; width:34px; height:auto; pointer-events:none; filter:drop-shadow(0 2px 3px rgba(0,0,0,.38)); }
 .brand-name{
   font-family: var(--font-display); font-weight:700;
   font-size: 1.3rem; letter-spacing: .02em;
@@ -1667,7 +1669,7 @@ button{ font-family:inherit; cursor:pointer; }
 .hero-content .holiday-note[data-reveal]{ transition-delay:.12s; }
 @media (max-width:760px){ .holiday-note{ margin-left:auto; margin-right:auto; font-size:.67rem; } }
 @media (prefers-reduced-motion:reduce){ .hero::before{ animation:none; } }
-/* Santa cruza el cielo; nieve más visible en la portada */
+/* Nieve visible en la portada */
 .hero::before{
   opacity:.46;
   background-image:
@@ -1683,98 +1685,54 @@ button{ font-family:inherit; cursor:pointer; }
 @keyframes holidaySnowfall{
   to{ background-position:40px 360px,105px 485px,170px 565px,75px 525px,245px 605px; }
 }
-.holiday-sleigh{
-  position:absolute; z-index:1; top:clamp(98px,13vh,138px); left:-350px; width:min(330px,30vw);
-  pointer-events:none; filter:drop-shadow(0 10px 22px rgba(2,10,30,.34));
-  animation:santaFlight 30s linear 1.5s infinite;
-}
-.holiday-sleigh img{ display:block; width:100%; height:auto; }
-@keyframes santaFlight{
-  0%{ transform:translate3d(0,0,0) rotate(-2deg); }
-  18%{ transform:translate3d(18vw,-10px,0) rotate(1deg); }
-  38%{ transform:translate3d(38vw,5px,0) rotate(-1deg); }
-  60%{ transform:translate3d(60vw,-8px,0) rotate(1deg); }
-  82%,100%{ transform:translate3d(calc(100vw + 850px),0,0) rotate(-1deg); }
-}
-@media (max-width:760px){
-  .holiday-sleigh{ top:104px; width:180px; left:-195px; animation-duration:25s; }
-  @keyframes santaFlight{
-    0%{ transform:translate3d(0,0,0) rotate(-2deg); }
-    24%{ transform:translate3d(28vw,-7px,0) rotate(1deg); }
-    50%{ transform:translate3d(55vw,4px,0) rotate(-1deg); }
-    78%,100%{ transform:translate3d(calc(100vw + 450px),0,0) rotate(1deg); }
-  }
-}
-@media (prefers-reduced-motion:reduce){
-  .holiday-sleigh{ animation:none; left:auto; right:3vw; top:102px; width:min(190px,40vw); transform:none; }
-  .hero::before{ animation:none; }
-}
-/* Portada móvil: menos capas animadas para evitar parpadeos */
-@media (max-width:760px){
-  .hero::before{
-    opacity:.28;
-    background-image:
-      radial-gradient(circle,rgba(255,255,255,.92) 0 1.3px,transparent 2px),
-      radial-gradient(circle,rgba(214,232,255,.82) 0 1.1px,transparent 1.8px);
-    background-size:170px 190px,260px 270px;
-    background-position:0 0,70px 40px;
-    animation:holidaySnowMobile 30s linear infinite;
-  }
-  @keyframes holidaySnowMobile{ to{ background-position:35px 250px,105px 330px; } }
-  .holiday-sleigh{
-    top:104px; left:auto; right:4vw; width:min(160px,38vw);
-    animation:none; filter:none; transform:none;
-  }
-  .hero-blob{ animation:none; opacity:.17; filter:blur(48px); }
-  .hero-content::before{ animation:none; filter:blur(18px); opacity:.42; }
-  .hero-title .accent-grad{ animation:none; background-position:50% 50%; filter:none; }
-  .hero .btn-primary{ animation:none; }
-  .hero .signature-line,.hero .eyebrow-dot::after{ animation:none; }
-}
-/* Estabilización estricta del hero en teléfonos */
-@media (max-width:760px){
-  .hero *, .hero *::before, .hero *::after, .hero::before, .hero::after{
-    animation:none !important;
-    transition:none !important;
-  }
-  .hero [data-reveal]{ opacity:1 !important; transform:none !important; filter:none !important; }
-  .hero::before{ opacity:.2; }
-  .hero-blob,.hero-content::before{ display:none !important; }
-  .holiday-sleigh{ animation:none !important; filter:none !important; }
-  .hero-title .accent-grad{ background-size:100% 100%; background-position:50% 50%; filter:none; }
-  .hero .btn-primary{ box-shadow:0 8px 22px -10px rgba(42,120,255,.55); }
-  .header-snake{ display:none !important; }
-}
-/* Efectos móviles controlados: nieve lenta y un solo recorrido de Santa */
-@media (max-width:760px){
-  .hero::before{ opacity:.24; animation:holidaySnowMobile 34s linear infinite !important; }
-  .holiday-sleigh{ left:-195px; right:auto; animation:santaFlight 38s linear 1s infinite !important; }
-}
-@media (max-width:760px) and (prefers-reduced-motion:reduce){
-  .hero::before,.holiday-sleigh{ animation:none !important; }
-  .holiday-sleigh{ left:auto; right:4vw; }
-}
-/* Ajuste visible de efectos en móvil */
 @media (max-width:760px){
   .hero::before{
     opacity:.42;
+    background-image:
+      radial-gradient(circle,rgba(255,255,255,.95) 0 1.4px,transparent 2.1px),
+      radial-gradient(circle,rgba(214,232,255,.92) 0 1.1px,transparent 1.9px);
     background-size:145px 155px,220px 235px;
-    animation:holidaySnowMobileActive 18s linear infinite !important;
+    background-position:0 0,70px 40px;
+    animation:holidaySnowMobileActive 18s linear infinite;
   }
   @keyframes holidaySnowMobileActive{
     to{ background-position:45px 230px,115px 310px; }
   }
-  .holiday-sleigh{
-    left:-195px; right:auto; width:min(160px,38vw);
-    animation:santaMobileFlight 22s linear .3s infinite !important;
-  }
-  @keyframes santaMobileFlight{
-    0%{ transform:translate3d(0,0,0); }
-    12%{ transform:translate3d(200px,-3px,0); }
-    70%,100%{ transform:translate3d(calc(100vw + 200px),0,0); }
-  }
+  .hero-blob{ animation:none; opacity:.17; filter:blur(48px); }
+  .hero-content::before{ animation:none; filter:blur(18px); opacity:.42; }
+  .hero-title .accent-grad{ animation:none; background-position:50% 50%; filter:none; }
+  .hero .btn-primary{ animation:none; box-shadow:0 8px 22px -10px rgba(42,120,255,.55); }
+  .hero .signature-line,.hero .eyebrow-dot::after{ animation:none; }
+  .hero [data-reveal]{ opacity:1 !important; transform:none !important; filter:none !important; }
+  .header-snake{ display:none !important; }
 }
+@media (prefers-reduced-motion:reduce){ .hero::before{ animation:none; } }
 @media (max-width:760px) and (prefers-reduced-motion:reduce){
-  .hero::before{ opacity:.3; animation:none !important; }
-  .holiday-sleigh{ animation:none !important; left:auto; right:4vw; width:min(160px,38vw); }
+  .hero::before{ opacity:.3; animation:none; }
+}
+
+/* ---------- Logo navideño (pegar al FINAL de estyles.css) ---------- */
+/* Cuando pase la temporada, borra este bloque y vuelve a poner el logo anterior en el HTML. */
+
+/* El nuevo emblema ya trae su propio gorro de Santa: se oculta el gorro suelto */
+.holiday-hat{ display:none; }
+
+/* Encabezado: emblema CN (no es cuadrado, por eso se ajusta el tamaño) */
+.brand-mark{
+  width:auto; height:52px; aspect-ratio:510 / 410;
+  border-radius:10px; object-fit:cover;
+  box-shadow:0 4px 14px -6px rgba(9,18,57,.55);
+}
+.site-header.scrolled .brand-mark{ height:46px; }
+
+/* Pie de página: logo completo con el eslogan */
+.footer-logo{
+  width:min(320px, 100%); height:auto; opacity:1;
+  border-radius:18px;
+  box-shadow:0 18px 40px -22px rgba(0,0,0,.7);
+}
+
+@media (max-width:760px){
+  .brand-mark{ height:44px; }
+  .footer-logo{ width:min(260px, 100%); }
 }
