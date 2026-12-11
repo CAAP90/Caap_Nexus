@@ -22,9 +22,12 @@
 <link rel="icon" href="assets/img/Caap_Nexus_negro.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap"></noscript>
-<link rel="stylesheet" href="css/style.css">
+<!-- Tipografía única: Plus Jakarta Sans (reemplaza Inter, Space Grotesk, JetBrains Mono y Bodoni Moda) -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="css/style.css?v=20261210">
+<link rel="stylesheet" href="css/simplificacion.css?v=20261210">
+<noscript><style>.svc-panel[hidden]{display:block}</style></noscript>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -124,12 +127,10 @@
         <nav class="main-nav" id="mainNav">
       <a href="#inicio" class="nav-link">Inicio</a>
       <a href="#servicios" class="nav-link">Servicios</a>
-      <a href="#erp" class="nav-link">ERP</a>
       <a href="#inventario" class="nav-link">Inventario</a>
-      <a href="#video" class="nav-link">Video</a>
       <a href="#proyectos" class="nav-link">Casos de éxito</a>
-      <a href="blog/index.html" class="nav-link">Blog</a>
       <a href="#nosotros" class="nav-link">Nosotros</a>
+      <a href="blog/index.html" class="nav-link">Blog</a>
       <a href="#contacto" class="nav-link nav-cta">Hablemos</a>
     </nav>
 
@@ -158,7 +159,7 @@
         Diseñamos ERP, control de inventario y páginas web a medida para que cada parte de tu negocio avance con claridad.
       </p>
       <div class="hero-actions" data-reveal>
-        <a href="#erp" class="btn btn-primary">Conoce nuestras soluciones <span aria-hidden="true">↗</span></a>
+        <a href="#servicios" class="btn btn-primary">Conoce nuestras soluciones <span aria-hidden="true">↗</span></a>
         <a href="#contacto" class="btn btn-ghost">Hablemos de tu proyecto</a>
       </div>
       <div class="hero-signature" data-reveal><span class="signature-line"></span> Conecta <i>·</i> Gestiona <i>·</i> Crece</div>
@@ -190,7 +191,7 @@
   </div>
 </section>
 
-<!-- ===== SERVICIOS ===== -->
+<!-- ===== SERVICIOS + ERP (con pestañas) ===== -->
 <section class="section services" id="servicios">
   <div class="section-head" data-reveal>
     <p class="eyebrow">Lo que hacemos</p>
@@ -198,33 +199,137 @@
     <p class="section-sub">No vendemos software genérico. Construimos exactamente lo que tu operación necesita.</p>
   </div>
 
-  <div class="services-grid">
-    <article class="service-card" data-reveal>
-      <div class="service-icon">
-        <svg viewBox="0 0 48 48" fill="none"><rect x="6" y="10" width="36" height="28" rx="3" stroke="currentColor" stroke-width="2"/><path d="M6 18h36" stroke="currentColor" stroke-width="2"/><path d="M14 26h8M14 32h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="14" r="1.4" fill="currentColor"/><circle cx="17" cy="14" r="1.4" fill="currentColor"/></svg>
-      </div>
-      <h3>Sistemas ERP a medida</h3>
-      <p>Plataformas de gestión, inventario y trazabilidad diseñadas alrededor de cómo realmente opera tu empresa — no al revés.</p>
-      <span class="service-tag">Caso real: CAAP NEXUS ERP</span>
-    </article>
+  <div id="erp" class="svc-anchor" aria-hidden="true"></div>
 
-    <article class="service-card" data-reveal>
-      <div class="service-icon">
-        <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="4" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="12" r="3" stroke="currentColor" stroke-width="2"/><circle cx="38" cy="12" r="3" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="36" r="3" stroke="currentColor" stroke-width="2"/><circle cx="38" cy="36" r="3" stroke="currentColor" stroke-width="2"/><path d="M13 14l8 7M35 14l-8 7M13 34l8-7M35 34l-8-7" stroke="currentColor" stroke-width="2"/></svg>
-      </div>
-      <h3>Gestión de proyectos</h3>
-      <p>Tableros, flujos y reportes para que tu equipo sepa siempre qué sigue, quién lo hace y en qué punto va todo.</p>
-      <span class="service-tag">Dashboards en tiempo real</span>
-    </article>
+  <div class="svc-tabs" role="tablist" aria-label="Nuestros servicios" data-reveal>
+    <button type="button" class="svc-tab is-active" role="tab" id="tab-erp" aria-selected="true" aria-controls="panel-erp">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="3" stroke="currentColor" stroke-width="2.4"/><path d="M6 18h36" stroke="currentColor" stroke-width="2.4"/><path d="M14 26h8M14 32h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      Sistemas ERP
+    </button>
+    <button type="button" class="svc-tab" role="tab" id="tab-proyectos" aria-selected="false" aria-controls="panel-proyectos" tabindex="-1">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="4" stroke="currentColor" stroke-width="2.4"/><circle cx="10" cy="12" r="3" stroke="currentColor" stroke-width="2.4"/><circle cx="38" cy="12" r="3" stroke="currentColor" stroke-width="2.4"/><circle cx="10" cy="36" r="3" stroke="currentColor" stroke-width="2.4"/><circle cx="38" cy="36" r="3" stroke="currentColor" stroke-width="2.4"/><path d="M13 14l8 7M35 14l-8 7M13 34l8-7M35 34l-8-7" stroke="currentColor" stroke-width="2.4"/></svg>
+      Gestión de proyectos
+    </button>
+    <button type="button" class="svc-tab" role="tab" id="tab-web" aria-selected="false" aria-controls="panel-web" tabindex="-1">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="5" y="8" width="38" height="32" rx="3" stroke="currentColor" stroke-width="2.4"/><path d="M5 16h38" stroke="currentColor" stroke-width="2.4"/><path d="M13 26l5 5-5 5M25 36h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Páginas web
+    </button>
+  </div>
 
-    <article class="service-card" data-reveal>
-      <div class="service-icon">
-        <svg viewBox="0 0 48 48" fill="none"><rect x="5" y="8" width="38" height="32" rx="3" stroke="currentColor" stroke-width="2"/><path d="M5 16h38" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="12" r="1.4" fill="currentColor"/><circle cx="15" cy="12" r="1.4" fill="currentColor"/><path d="M13 26l5 5-5 5M25 36h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="svc-panels">
+
+    <!-- Panel 1: ERP -->
+    <div class="svc-panel" role="tabpanel" id="panel-erp" aria-labelledby="tab-erp">
+      <div class="erp-grid">
+        <div class="svc-copy">
+          <h3>Sistemas ERP a medida</h3>
+          <p>Plataformas de gestión, inventario y trazabilidad diseñadas alrededor de cómo realmente opera tu empresa — no al revés. Así lo hacemos en CAAP NEXUS 2.0, nuestro propio sistema.</p>
+          <div class="erp-benefits">
+            <div class="erp-benefit"><h4>Multi-empresa</h4><p>Varias compañías, una sola plataforma</p></div>
+            <div class="erp-benefit"><h4>Trazabilidad real</h4><p>De alistamiento a entrega</p></div>
+            <div class="erp-benefit"><h4>Reportes visuales</h4><p>Métricas claras al instante</p></div>
+            <div class="erp-benefit"><h4>Roles y permisos</h4><p>Cada quien ve lo suyo</p></div>
+          </div>
+          <div class="svc-actions">
+            <a href="https://wa.me/573224178831?text=Hola%20CAAP%20NEXUS%2C%20quiero%20agendar%20una%20demo%20del%20ERP" target="_blank" class="btn btn-primary">Solicita una demo</a>
+          </div>
+        </div>
+
+        <div class="erp-shots">
+          <div class="erp-shot shot-reportes reveal-from-left" data-reveal>
+            <div class="erp-shot-float">
+              <img src="assets/img/erp/v2/inicio.webp" srcset="assets/img/erp/v2/inicio-sm.webp 600w, assets/img/erp/v2/inicio.webp 1200w" sizes="(max-width: 560px) 92vw, 440px" alt="Panel de inicio de CAAP NEXUS 2.0 con entregas por estado y actividad reciente" width="1200" height="544" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <div class="erp-shot shot-inventario reveal-from-top delay-2" data-reveal>
+            <div class="erp-shot-float">
+              <img src="assets/img/erp/v2/inventario-complementado.webp" srcset="assets/img/erp/v2/inventario-complementado-sm.webp 600w, assets/img/erp/v2/inventario-complementado.webp 1200w" sizes="(max-width: 560px) 92vw, 420px" alt="Inventario complementado de CAAP NEXUS 2.0 con stock, disponible y alertas de mínimo" width="1200" height="554" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <div class="erp-shot shot-login reveal-from-right delay-1" data-reveal>
+            <div class="erp-shot-float erp-shot-float-alt">
+              <img src="assets/img/erp/v2/login.webp" srcset="assets/img/erp/v2/login-sm.webp 600w, assets/img/erp/v2/login.webp 1200w" sizes="(max-width: 560px) 92vw, 440px" alt="Inicio de sesión de CAAP NEXUS 2.0" width="1200" height="568" loading="lazy" decoding="async">
+            </div>
+          </div>
+
+          <span class="erp-chip erp-chip--1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Alertas en vivo</span>
+          <span class="erp-chip erp-chip--2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>Etiquetas QR</span>
+          <span class="erp-chip erp-chip--3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>Reportes al instante</span>
+        </div>
       </div>
-      <h3>Páginas web</h3>
-      <p>Sitios rápidos, responsivos y con identidad propia — desde catálogos hasta landing pages con integración a WhatsApp.</p>
-      <span class="service-tag">Optimizadas para velocidad</span>
-    </article>
+    </div>
+
+    <!-- Panel 2: Gestión de proyectos -->
+    <div class="svc-panel" role="tabpanel" id="panel-proyectos" aria-labelledby="tab-proyectos" hidden>
+      <div class="erp-grid">
+        <div class="svc-copy">
+          <h3>Gestión de proyectos</h3>
+          <p>Tableros, flujos y reportes para que tu equipo sepa siempre qué sigue, quién lo hace y en qué punto va todo.</p>
+          <ul class="svc-points">
+            <li>Tableros por equipo, con tareas y responsables</li>
+            <li>Flujos claros: de pendiente a entregado</li>
+            <li>Dashboards en tiempo real para decidir a tiempo</li>
+          </ul>
+          <div class="svc-actions">
+            <a href="#contacto" class="btn btn-primary">Cuéntanos tu caso</a>
+          </div>
+        </div>
+
+        <div class="kanban" aria-hidden="true">
+          <div class="kb-col">
+            <h4>Pendiente <span>3</span></h4>
+            <div class="kb-card">Definir alcance<i></i></div>
+            <div class="kb-card">Revisar inventario<i></i></div>
+            <div class="kb-card">Agendar reunión<i></i></div>
+          </div>
+          <div class="kb-col">
+            <h4>En curso <span>2</span></h4>
+            <div class="kb-card kb-card--active">Diseño del tablero<i></i></div>
+            <div class="kb-card">Carga de productos<i></i></div>
+          </div>
+          <div class="kb-col">
+            <h4>Listo <span>4</span></h4>
+            <div class="kb-card kb-card--done">Login de usuarios<i></i></div>
+            <div class="kb-card kb-card--done">Reporte semanal<i></i></div>
+            <div class="kb-card kb-card--done">Alertas activas<i></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 3: Páginas web -->
+    <div class="svc-panel" role="tabpanel" id="panel-web" aria-labelledby="tab-web" hidden>
+      <div class="erp-grid">
+        <div class="svc-copy">
+          <h3>Páginas web</h3>
+          <p>Sitios rápidos, responsivos y con identidad propia — desde catálogos hasta landing pages con integración a WhatsApp.</p>
+          <ul class="svc-points">
+            <li>Diseño propio, nada de plantillas adaptadas</li>
+            <li>Optimizadas para velocidad y para celular</li>
+            <li>Botón de WhatsApp para que te escriban directo</li>
+          </ul>
+          <div class="svc-actions">
+            <a href="#proyectos" class="btn btn-primary">Ver casos reales</a>
+            <a href="#contacto" class="btn btn-ghost">Quiero mi página</a>
+          </div>
+        </div>
+
+        <div class="web-mock" aria-hidden="true">
+          <div class="web-mock-bar"><span></span><span></span><span></span></div>
+          <div class="web-mock-body">
+            <div class="wm-lines"><b></b><b></b><b></b></div>
+            <p class="wm-label">Negocios que ya tienen su página</p>
+            <div class="wm-logos">
+              <span class="logo-pill"><img src="assets/img/proyectos/logos/marvin.webp" alt="" width="40" height="40" loading="lazy" decoding="async">Marvin</span>
+              <span class="logo-pill"><img class="logo-light" src="assets/img/proyectos/logos/fisioderma.webp" alt="" width="40" height="40" loading="lazy" decoding="async">Fisioderma</span>
+              <span class="logo-pill"><img src="assets/img/proyectos/logos/divinita.webp" alt="" width="40" height="40" loading="lazy" decoding="async">Divinita</span>
+              <span class="logo-pill"><img src="assets/img/proyectos/logos/nueva-moda.webp" alt="" width="40" height="40" loading="lazy" decoding="async">Nueva Moda</span>
+            </div>
+            <span class="wm-wa">Escríbenos por WhatsApp</span>
+          </div>
+        </div>
+      </div>
+    </div>
 
   </div>
 
@@ -234,67 +339,14 @@
   </p>
 </section>
 
-<!-- ===== ERP TEASER ===== -->
-<section class="section erp-teaser" id="erp">
-  <svg class="erp-lightline" viewBox="0 0 800 500" preserveAspectRatio="none">
-    <path d="M -20 90 C 150 10, 250 220, 420 140 S 650 340, 850 220" fill="none" stroke="rgba(62,209,255,.28)" stroke-width="1.4"/>
-    <path d="M -20 90 C 150 10, 250 220, 420 140 S 650 340, 850 220" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-dasharray="60 940" stroke-linecap="round" class="erp-lightline-dash"/>
-  </svg>
-
-  <div class="erp-grid">
-    <div class="erp-text" data-reveal>
-      <p class="eyebrow">Nuestro propio sistema</p>
-      <h2 class="section-title">Así construimos sistemas que se adaptan a tu negocio</h2>
-      <p class="section-sub">CAAP NEXUS 2.0 es nuestro propio sistema de gestión, construido con la misma filosofía que aplicamos a cada proyecto.</p>
-
-      <div class="erp-benefits">
-        <div class="erp-benefit"><h4>Multi-empresa</h4><p>Varias compañías, una sola plataforma</p></div>
-        <div class="erp-benefit"><h4>Trazabilidad real</h4><p>De alistamiento a entrega</p></div>
-        <div class="erp-benefit"><h4>Reportes visuales</h4><p>Métricas claras al instante</p></div>
-        <div class="erp-benefit"><h4>Roles y permisos</h4><p>Cada quien ve lo suyo</p></div>
-      </div>
-
-      <a href="https://wa.me/573224178831?text=Hola%20CAAP%20NEXUS%2C%20quiero%20agendar%20una%20demo%20del%20ERP" target="_blank" class="btn btn-primary">Solicita una demo</a>
-    </div>
-
-        <div class="erp-shots">
-      <div class="erp-shot shot-reportes reveal-from-left" data-reveal>
-        <div class="erp-shot-float">
-          <img src="assets/img/erp/v2/inicio.webp" srcset="assets/img/erp/v2/inicio-sm.webp 600w, assets/img/erp/v2/inicio.webp 1200w" sizes="(max-width: 560px) 92vw, 440px" alt="Panel de inicio de CAAP NEXUS 2.0 con entregas por estado y actividad reciente" width="1200" height="544" loading="lazy" decoding="async">
-        </div>
-      </div>
-      <div class="erp-shot shot-login reveal-from-right delay-1" data-reveal>
-        <div class="erp-shot-float erp-shot-float-alt">
-          <img src="assets/img/erp/v2/login.webp" srcset="assets/img/erp/v2/login-sm.webp 600w, assets/img/erp/v2/login.webp 1200w" sizes="(max-width: 560px) 92vw, 440px" alt="Inicio de sesión de CAAP NEXUS 2.0" width="1200" height="568" loading="lazy" decoding="async">
-        </div>
-      </div>
-    </div>
+<!-- Video promocional eliminado. Este bloque oculto evita errores en js/app.js
+     mientras no se limpie el JS; se puede borrar después. -->
+<div hidden aria-hidden="true">
+  <div id="promoPlayer">
+    <video id="promoVideo" preload="none" playsinline></video>
+    <button type="button" id="promoPlay" tabindex="-1"></button>
   </div>
-</section>
-
-<!-- ===== VIDEO PROMOCIONAL ===== -->
-<section class="section promo" id="video">
-  <div class="section-head promo-head" data-reveal>
-    <p class="eyebrow"><span class="eyebrow-dot"></span> Conócelo en 1 minuto</p>
-    <h2 class="section-title">Mira CAAP NEXUS en acción</h2>
-    <p class="section-sub">Entregas, inventario, escáner, etiquetas, Kardex y reportes: un recorrido rápido por el sistema funcionando.</p>
-  </div>
-
-  <div class="promo-player" id="promoPlayer">
-    <video class="promo-video" id="promoVideo" preload="none" playsinline
-      poster="assets/img/erp/v2/promo-poster.webp"
-      aria-label="Video promocional de CAAP NEXUS">
-      <source src="assets/video/caap-nexus-promo.mp4" type="video/mp4">
-    </video>
-    <div class="promo-tv" aria-hidden="true"></div>
-    <button type="button" class="promo-play" id="promoPlay" aria-label="Reproducir el video de CAAP NEXUS">
-      <span class="promo-play-ring" aria-hidden="true"></span>
-      <span class="promo-play-ring promo-play-ring--b" aria-hidden="true"></span>
-      <span class="promo-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-      <span class="promo-play-text">Ver video <span class="promo-play-time">1:00</span></span>
-    </button>
-  </div>
-</section>
+</div>
 
 <!-- ===== INVENTARIO COMPLEMENTADO ===== -->
 <section class="section inventory" id="inventario">
@@ -323,7 +375,7 @@
       <img id="invShot" src="assets/img/erp/v2/inventario-complementado.webp" srcset="assets/img/erp/v2/inventario-complementado-sm.webp 600w, assets/img/erp/v2/inventario-complementado.webp 1200w" sizes="(max-width: 760px) 92vw, 680px" alt="Captura real del Inventario complementado: materias primas, insumos y producto terminado con stock, disponible y alertas de mínimo" width="1200" height="554" loading="lazy" decoding="async" data-zoom>
     </figure>
 
-    <!-- Teléfono con el escáner: el video real va en assets/video/escaner.mp4 -->
+    <!-- Teléfono con el escáner: el video real va en assets/video/escaner-inventario.mp4 -->
     <div class="inv-phone">
       <div class="inv-phone-body">
         <span class="inv-phone-btn inv-phone-btn--a" aria-hidden="true"></span>
@@ -333,10 +385,21 @@
           <video class="inv-phone-video" id="scanVideo" muted loop playsinline preload="none" aria-label="Video del escáner del inventario desde el celular">
             <source data-src="assets/video/escaner-inventario.mp4" type="video/mp4">
           </video>
-          <div class="inv-phone-placeholder">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
-            <strong>Video del escáner</strong>
-            <span>Aquí va la grabación real desde el celular</span>
+          <div class="inv-phone-placeholder" aria-hidden="true">
+            <div class="scan-ui">
+              <div class="scan-top"><i class="scan-back">‹</i><b>Escáner</b><em>Entrada</em></div>
+              <div class="scan-view">
+                <i class="sc sc-tl"></i><i class="sc sc-tr"></i><i class="sc sc-bl"></i><i class="sc sc-br"></i>
+                <svg class="scan-qr" viewBox="0 0 11 11" shape-rendering="crispEdges"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM0 1h1v1h-1zM4 1h1v1h-1zM10 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM0 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM0 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM0 9h1v1h-1zM6 9h1v1h-1zM8 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1z"/></svg>
+                <i class="scan-line"></i>
+              </div>
+              <p class="scan-hint">Apunta la cámara al código</p>
+              <div class="scan-result">
+                <div class="scan-check">✓</div>
+                <div><b>Caja de tornillos x100</b><em>+12 unidades · Stock: 248</em></div>
+              </div>
+              <div class="scan-btn">Confirmar entrada</div>
+            </div>
           </div>
         </div>
       </div>
@@ -365,18 +428,8 @@
     </article>
     <article class="inv-feature" data-reveal>
       <div class="inv-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></div>
-      <h3>Stock, mínimos y lotes</h3>
-      <p>Stock, reservado y disponible por ítem, con aviso cuando algo baja del mínimo o un lote está por vencer.</p>
-    </article>
-    <article class="inv-feature" data-reveal>
-      <div class="inv-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 18v-6M9 15l3-3 3 3"/></svg></div>
-      <h3>Carga y exporta en Excel</h3>
-      <p>Sube tus productos desde un archivo de una sola vez y exporta el inventario cuando lo necesites.</p>
-    </article>
-    <article class="inv-feature" data-reveal>
-      <div class="inv-feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.6 8 9 4.6-.4 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
-      <h3>Materias primas a producto terminado</h3>
-      <p>Clasifica insumos, materias primas y producto terminado, con Kardex de cada movimiento.</p>
+      <h3>Stock, Kardex y Excel</h3>
+      <p>Stock, mínimos, lotes y Kardex de cada movimiento. Carga tus productos y exporta el inventario en Excel.</p>
     </article>
   </div>
 
@@ -386,7 +439,7 @@
   </div>
 </section>
 
-<!-- ===== CASOS DE ÉXITO ===== -->
+<!-- ===== CASOS DE ÉXITO (carrusel) ===== -->
 <section class="section projects" id="proyectos">
   <div class="section-head" data-reveal>
     <p class="eyebrow">Resultados reales</p>
@@ -407,7 +460,7 @@
     </div>
   </div>
 
-  <div class="case-grid" data-reveal>
+  <div class="case-grid" id="caseTrack" data-reveal tabindex="0" aria-label="Casos de éxito, desliza para ver más">
 
     <article class="case-card">
       <div class="case-head">
@@ -481,38 +534,20 @@
       <a href="https://caap90.github.io/NUEVA_MODA" target="_blank" class="case-link">Visitar sitio ↗</a>
     </article>
 
-   </div>
-</section>
-
-<!-- ===== BLOG PREVIEW ===== -->
-<section class="section blog-preview" id="blog">
-  <div class="section-head" data-reveal>
-    <p class="eyebrow">Blog</p>
-    <h2 class="section-title">Ideas sobre inventario, ERP y crecimiento</h2>
-    <p class="section-sub">Artículos prácticos para pequeñas y medianas empresas que quieren organizarse mejor.</p>
   </div>
 
-  <div class="blog-preview-grid" data-reveal>
-    <a href="blog/inventario-con-codigos-qr.html" class="blog-card">
-      <span class="blog-date">Inventario</span>
-      <h3>Cómo controlar el inventario con códigos QR y el celular</h3>
-      <p>Del Excel que nunca cuadra a registrar entradas y salidas escaneando con el celular, con alertas a tiempo.</p>
-      <span class="blog-read">Leer artículo →</span>
-    </a>
-    <a href="blog/que-es-un-erp.html" class="blog-card">
-      <span class="blog-date"></span>
-      <h3>¿Qué es un ERP y por qué tu empresa lo necesita?</h3>
-      <p>Si llevas el inventario en Excel y nunca coincide, o no sabes en qué va un pedido hasta que el cliente pregunta, este artículo es para ti.</p>
-      <span class="blog-read">Leer artículo →</span>
-    </a>
-  </div>
-
-  <div class="blog-preview-cta" data-reveal>
-    <a href="blog/index.html" class="btn btn-ghost">Ver todos los artículos</a>
+  <div class="case-nav">
+    <button type="button" class="case-arrow" id="casePrev" aria-label="Caso anterior">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="case-dots" id="caseDots"></div>
+    <button type="button" class="case-arrow" id="caseNext" aria-label="Caso siguiente">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
   </div>
 </section>
 
-<!-- ===== NOSOTROS ===== -->
+<!-- ===== NOSOTROS + PREGUNTAS FRECUENTES ===== -->
 <section class="section about" id="nosotros">
   <div class="about-grid">
     <div class="about-text" data-reveal>
@@ -521,11 +556,8 @@
       <p>
         CAAP NEXUS nace para cerrar la distancia entre lo que una empresa necesita
         y lo que el software genérico le ofrece. Diseñamos cada sistema desde cero,
-        entendiendo primero el proceso real detrás del negocio.
-      </p>
-            <p>
-        Trabajamos de la mano con cada cliente, iterando paso a paso hasta que el
-        resultado se sienta propio — no como una plantilla adaptada.
+        entendiendo primero el proceso real detrás del negocio, y trabajamos de la mano
+        con cada cliente hasta que el resultado se sienta propio — no como una plantilla adaptada.
       </p>
       <p class="about-founder">
         CAAP NEXUS nace en enero de 2026 con la idea de construir tecnología cercana,
@@ -535,53 +567,51 @@
 
     <div class="about-cards" data-reveal>
       <div class="mv-card">
-        <span class="mv-label">// misión</span>
+        <span class="mv-label">Misión</span>
         <p>Diseñar soluciones digitales a la medida que conecten, organicen y hagan
         crecer las operaciones de nuestros clientes, sin complejidad innecesaria.</p>
       </div>
       <div class="mv-card">
-        <span class="mv-label">// visión</span>
+        <span class="mv-label">Visión</span>
         <p>Ser el equipo de referencia en desarrollo de sistemas a medida para
         pequeñas y medianas empresas de la región, conocido por la calidad y
         cercanía del trabajo.</p>
       </div>
     </div>
   </div>
-</section>
 
-<!-- ===== FAQ ===== -->
-<section class="section faq" id="faq">
-  <div class="section-head" data-reveal>
-    <p class="eyebrow">Preguntas frecuentes</p>
-    <h2 class="section-title">Antes de escribirnos</h2>
-    <p class="section-sub">Las dudas más comunes que nos hacen los clientes antes de empezar un proyecto.</p>
-  </div>
+  <div class="about-faq" id="faq">
+    <div class="about-faq-head" data-reveal>
+      <p class="eyebrow">Preguntas frecuentes</p>
+      <h3 class="about-faq-title">Antes de escribirnos</h3>
+    </div>
 
-  <div class="faq-list" data-reveal>
-    <details class="faq-item">
-      <summary>¿Cuánto cuesta un proyecto con CAAP NEXUS?</summary>
-      <p>Depende del alcance: no es lo mismo un sitio web informativo que un sistema ERP a medida. Después de conversar sobre lo que necesitas, te damos una cotización personalizada — sin costos ocultos.</p>
-    </details>
-    <details class="faq-item">
-      <summary>¿Cuánto tiempo toma desarrollar un proyecto?</summary>
-      <p>Un sitio web suele tomar entre 1 y 3 semanas según su complejidad. Un sistema como un ERP a medida toma más tiempo, ya que se construye módulo por módulo alrededor de tu operación.</p>
-    </details>
-    <details class="faq-item">
-      <summary>¿Dan soporte después de entregar el proyecto?</summary>
-      <p>Sí. Cada entrega incluye acompañamiento posterior para resolver dudas, ajustes menores y asegurarnos de que todo funcione como se espera.</p>
-    </details>
-    <details class="faq-item">
-      <summary>¿El sistema puede crecer si mi empresa crece?</summary>
-      <p>Sí, por eso construimos a la medida desde el inicio. Nuestro propio ERP, por ejemplo, está diseñado con arquitectura multi-empresa para escalar sin rehacer el sistema desde cero.</p>
-    </details>
-    <details class="faq-item">
-      <summary>¿Qué pasa si necesito cambios después de la entrega?</summary>
-      <p>Puedes escribirnos cuando lo necesites. Ajustes menores suelen resolverse rápido; cambios más grandes se cotizan aparte, siempre siendo claros antes de empezar.</p>
-    </details>
-    <details class="faq-item">
-      <summary>¿Cómo empiezo un proyecto con ustedes?</summary>
-      <p>Escríbenos por WhatsApp o el formulario de contacto contándonos qué necesitas. Conversamos sobre tu operación, te proponemos una solución y avanzamos paso a paso, con confirmación tuya en cada etapa.</p>
-    </details>
+    <div class="faq-list" data-reveal>
+      <details class="faq-item">
+        <summary>¿Cuánto cuesta un proyecto con CAAP NEXUS?</summary>
+        <p>Depende del alcance: no es lo mismo un sitio web informativo que un sistema ERP a medida. Después de conversar sobre lo que necesitas, te damos una cotización personalizada — sin costos ocultos.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Cuánto tiempo toma desarrollar un proyecto?</summary>
+        <p>Un sitio web suele tomar entre 1 y 3 semanas según su complejidad. Un sistema como un ERP a medida toma más tiempo, ya que se construye módulo por módulo alrededor de tu operación.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Dan soporte después de entregar el proyecto?</summary>
+        <p>Sí. Cada entrega incluye acompañamiento posterior para resolver dudas, ajustes menores y asegurarnos de que todo funcione como se espera.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿El sistema puede crecer si mi empresa crece?</summary>
+        <p>Sí, por eso construimos a la medida desde el inicio. Nuestro propio ERP, por ejemplo, está diseñado con arquitectura multi-empresa para escalar sin rehacer el sistema desde cero.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Qué pasa si necesito cambios después de la entrega?</summary>
+        <p>Puedes escribirnos cuando lo necesites. Ajustes menores suelen resolverse rápido; cambios más grandes se cotizan aparte, siempre siendo claros antes de empezar.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Cómo empiezo un proyecto con ustedes?</summary>
+        <p>Escríbenos por WhatsApp o el formulario de contacto contándonos qué necesitas. Conversamos sobre tu operación, te proponemos una solución y avanzamos paso a paso, con confirmación tuya en cada etapa.</p>
+      </details>
+    </div>
   </div>
 </section>
 
@@ -641,11 +671,10 @@
     </a>
         <nav class="footer-nav">
       <a href="#servicios">Servicios</a>
-      <a href="#erp">ERP</a>
       <a href="#inventario">Inventario</a>
       <a href="#proyectos">Casos de éxito</a>
-      <a href="blog/index.html">Blog</a>
       <a href="#nosotros">Nosotros</a>
+      <a href="blog/index.html">Blog</a>
       <a href="#contacto">Contacto</a>
     </nav>
     <p class="footer-copy">© <span id="year"></span> CAAP NEXUS. Todos los derechos reservados. · <a href="#" id="privacyLink" class="footer-privacy-link">Política de tratamiento de datos</a></p>
@@ -675,6 +704,7 @@
   </div>
 </div>
 
-<script src="js/app.js"></script>
+<script src="js/app.js?v=20261210"></script>
+<script src="js/extras.js?v=20261210" defer></script>
 </body>
 </html>
