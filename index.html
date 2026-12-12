@@ -227,12 +227,14 @@
 
       <div class="scene-wrap" data-reveal>
         <div class="scene" id="scene" role="img" aria-label="Plataforma CAAP NEXUS: panel de control en una laptop con reportes, alertas de abastecimiento, inicio de sesión y auditoría del sistema">
-          <img class="scene-bg" src="assets/img/solucion-general.webp" alt="" width="1177" height="662" loading="lazy" decoding="async">
+          <img class="scene-bg" src="assets/img/solucion/fondo.webp" alt="" width="1177" height="662" loading="lazy" decoding="async">
           <canvas class="scene-net" id="sceneNet" aria-hidden="true"></canvas>
           <span class="scene-orb scene-orb--1" aria-hidden="true"></span>
           <span class="scene-orb scene-orb--2" aria-hidden="true"></span>
           <span class="scene-orb scene-orb--3" aria-hidden="true"></span>
+          <span class="scene-spot" aria-hidden="true"></span>
           <span class="scene-floor" aria-hidden="true"></span>
+          <span class="scene-shadow" aria-hidden="true"></span>
 
           <div class="scene-stage" aria-hidden="true">
             <div class="scene-sway">
@@ -240,9 +242,17 @@
               <div class="sl sl-alertas"><div class="sl-float"><img src="assets/img/solucion/tarjeta-alertas.webp" alt="" width="273" height="135" loading="lazy" decoding="async"></div></div>
               <div class="sl sl-login"><div class="sl-float"><img src="assets/img/solucion/tarjeta-login.webp" alt="" width="223" height="247" loading="lazy" decoding="async"></div></div>
               <div class="sl sl-auditoria"><div class="sl-float"><img src="assets/img/solucion/tarjeta-auditoria.webp" alt="" width="266" height="164" loading="lazy" decoding="async"></div></div>
+              <div class="sl sl-text sl-label"><span>Plataforma de operación conectada</span></div>
+              <div class="sl sl-text sl-trio">
+                <div class="tr"><svg viewBox="0 0 40 40" fill="none" stroke="#155DEB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="4"/><circle cx="20" cy="6" r="3"/><circle cx="32" cy="13" r="3"/><circle cx="32" cy="27" r="3"/><circle cx="20" cy="34" r="3"/><circle cx="8" cy="27" r="3"/><circle cx="8" cy="13" r="3"/><path d="M20 16V9M23.5 18l6-3.5M23.5 22l6 3.5M20 24v7M16.5 22l-6 3.5M16.5 18l-6-3.5"/></svg><b>Operaciones<br>más simples</b></div>
+                <div class="tr"><svg viewBox="0 0 40 40" fill="none" stroke="#1FA971" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="24" width="7" height="12" rx="1.5"/><rect x="16.5" y="17" width="7" height="19" rx="1.5"/><rect x="28" y="10" width="7" height="26" rx="1.5"/><path d="M5 16l9-7 6 4 9-9M24 4h5v5"/></svg><b>Decisiones<br>más inteligentes</b></div>
+                <div class="tr"><svg viewBox="0 0 40 40" fill="none" stroke="#F29B38" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 33l10-11 7 6 13-17M26 11h8v8"/><path d="M24 36v-7M30 36v-11M36 36v-15" stroke-width="2.6"/></svg><b>Empresas<br>más grandes</b></div>
+              </div>
+              <div class="sl sl-text sl-tagline"><i></i><span>Tecnología que impulsa tu operación</span></div>
               <div class="sl sl-laptop"><div class="sl-float"><img src="assets/img/solucion/laptop.webp" alt="" width="573" height="354" loading="lazy" decoding="async"><i class="sl-sheen"></i></div></div>
             </div>
           </div>
+          <span class="scene-vignette" aria-hidden="true"></span>
 
           <span class="scene-spark" style="--x:8%;--s:4px;--dur:9s;--del:0s"></span><span class="scene-spark" style="--x:17%;--s:6px;--dur:11s;--del:2s"></span><span class="scene-spark" style="--x:29%;--s:4px;--dur:8s;--del:4s"></span><span class="scene-spark" style="--x:38%;--s:5px;--dur:10s;--del:1s"></span><span class="scene-spark" style="--x:47%;--s:4px;--dur:12s;--del:5s"></span><span class="scene-spark" style="--x:56%;--s:6px;--dur:9s;--del:3s"></span><span class="scene-spark" style="--x:66%;--s:4px;--dur:11s;--del:6s"></span><span class="scene-spark" style="--x:74%;--s:5px;--dur:8s;--del:2s"></span><span class="scene-spark" style="--x:83%;--s:4px;--dur:10s;--del:4s"></span><span class="scene-spark" style="--x:92%;--s:6px;--dur:12s;--del:1s"></span>
         </div>
@@ -663,56 +673,21 @@
 </section>
 
 <!-- ===== FOOTER ===== -->
-<footer class="site-footer" id="footer">
-  <canvas id="footerCanvas" class="footer-canvas" aria-hidden="true"></canvas>
+<footer class="site-footer">
+  <canvas id="footerCanvas" class="footer-canvas"></canvas>
   <div class="footer-inner">
-    <div class="footer-top">
-      <div class="footer-col-brand">
-        <a href="#inicio" class="footer-brand">
-          <img src="assets/img/Caap_Nexus_negro.webp" alt="CAAP NEXUS" class="footer-logo">
-        </a>
-        <p class="footer-tagline">Conecta · Gestiona · Crece</p>
-        <p class="footer-desc">
-          Soluciones tecnológicas a la medida, desarrollo web y automatización digital diseñados para impulsar la eficiencia y el crecimiento de tu empresa.
-        </p>
-      </div>
-
-      <div class="footer-col">
-        <h3 class="footer-heading">Navegación</h3>
-        <nav class="footer-nav" aria-label="Enlaces del pie de página">
-          <a href="#servicios">Servicios</a>
-          <a href="#inventario">Inventario</a>
-          <a href="#proyectos">Casos de éxito</a>
-          <a href="#nosotros">Nosotros</a>
-          <a href="blog/index.html">Blog</a>
-          <a href="#contacto">Contacto</a>
-        </nav>
-      </div>
-
-      <div class="footer-col">
-        <h3 class="footer-heading">Contacto directo</h3>
-        <ul class="footer-contact-list">
-          <li>
-            <a href="https://wa.me/573224178831" target="_blank" rel="noopener noreferrer">WhatsApp: +57 322 417 8831</a>
-          </li>
-          <li>
-            <a href="mailto:cristianaponte77@gmail.com">cristianaponte77@gmail.com</a>
-          </li>
-          <li>
-            <span>Madrid, Cundinamarca · Colombia</span>
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <p class="footer-copy">© <span id="year"></span> CAAP NEXUS. Todos los derechos reservados.</p>
-      <div class="footer-legal">
-        <a href="#privacidad" id="privacyLink" class="footer-privacy-link">Política de tratamiento de datos</a>
-        <span aria-hidden="true">·</span>
-        <button type="button" id="cookieReopenBtn" class="footer-cookie-btn">Aviso de cookies</button>
-      </div>
-    </div>
+    <a href="#inicio" class="footer-brand">
+      <img src="assets/img/Caap_Nexus_negro.webp" alt="CAAP NEXUS" class="footer-logo">
+    </a>
+        <nav class="footer-nav">
+      <a href="#servicios">Servicios</a>
+      <a href="#inventario">Inventario</a>
+      <a href="#proyectos">Casos de éxito</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="blog/index.html">Blog</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <p class="footer-copy">© <span id="year"></span> CAAP NEXUS. Todos los derechos reservados. · <a href="#" id="privacyLink" class="footer-privacy-link">Política de tratamiento de datos</a> · <a href="#" id="cookieSettings" class="footer-privacy-link">Configurar cookies</a></p>
   </div>
 </footer>
 

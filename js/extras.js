@@ -178,64 +178,102 @@
     void ind.offsetWidth;
     ind.style.transition = '';
   })();
-  /* ---------- 5) Capturas del ERP: leve profundidad al mover el mouse ---------- */
-  (function shotsParallax() {
-    if (reduce || !window.matchMedia || !window.matchMedia('(hover: hover)').matches) return;
-    $$('.erp-shots').forEach(function (box) {
-      var floats = $$('.erp-shot-float', box);
-      if (!floats.length) return;
-      box.addEventListener('mousemove', function (e) {
-        var r = box.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width - 0.5;
-        var y = (e.clientY - r.top) / r.height - 0.5;
-        floats.forEach(function (f, i) {
-          var d = 10 + i * 8;
-          f.style.translate = (-x * d).toFixed(1) + 'px ' + (-y * d).toFixed(1) + 'px';
+  /* ---------- 5) Escena dimensional: inclinación con el mouse + red animada ---------- */
+  (function scene() {
+    var el = $('#scene');
+    if (!el) return;
+
+    /* Inclinación suave que sigue al mouse (solo con mouse; en celular queda el balanceo automático) */
+    if (!reduce && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+      var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+      var frame = function () {
+        cx += (tx - cx) * 0.08;
+        cy += (ty - cy) * 0.08;
+        el.style.setProperty('--mx', cx.toFixed(3));
+        el.style.setProperty('--my', cy.toFixed(3));
+        raf = (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) ? window.requestAnimationFrame(frame) : 0;
+      };
+      var kick = function () { if (!raf) raf = window.requestAnimationFrame(frame); };
+      el.addEventListener('mousemove', function (e) {
+        var r = el.getBoundingClientRect();
+        tx = (e.clientX - r.left) / r.width - 0.5;
+        ty = (e.clientY - r.top) / r.height - 0.5;
+        kick();
+      });
+      el.addEventListener('mouseleave', function () { tx = 0; ty = 0; kick(); });
+    }
+
+    /* Motas de luz suaves (tipo bokeh) que flotan por el fondo: sin líneas ni figuras */
+    var canvas = $('#sceneNet');
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    var w = 0, h = 0, motes = [], running = false, visible = false, rafId = 0, t0 = 0;
+    var COLORS = ['120,215,255', '90,150,255', '255,255,255', '150,120,255'];
+
+    function build() {
+      var r = canvas.getBoundingClientRect();
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = r.width; h = r.height;
+      if (!w || !h) return;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.max(14, Math.min(34, Math.round(w * h / 26000)));
+      motes = [];
+      for (var i = 0; i < n; i++) {
+        var big = Math.random();
+        motes.push({
+          x: Math.random() * w, y: Math.random() * h,
+          r: (2 + big * big * 16) * (w / 1000 + 0.5),
+          vy: -(0.05 + Math.random() * 0.17), vx: (Math.random() - 0.5) * 0.08,
+          a: 0.1 + Math.random() * 0.2, ph: Math.random() * 6.28,
+          c: COLORS[Math.floor(Math.random() * COLORS.length)]
         });
-      });
-      box.addEventListener('mouseleave', function () {
-        floats.forEach(function (f) { f.style.translate = ''; });
-      });
+      }
+    }
+
+    function draw(move, now) {
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < motes.length; i++) {
+        var m = motes[i];
+        if (move) {
+          m.x += m.vx; m.y += m.vy;
+          if (m.y < -m.r * 2) { m.y = h + m.r * 2; m.x = Math.random() * w; }
+          if (m.x < -m.r) m.x = w + m.r; else if (m.x > w + m.r) m.x = -m.r;
+        }
+        var al = m.a * (0.7 + 0.3 * Math.sin(now / 1800 + m.ph));
+        var g = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r);
+        g.addColorStop(0, 'rgba(' + m.c + ',' + al.toFixed(3) + ')');
+        g.addColorStop(0.55, 'rgba(' + m.c + ',' + (al * 0.45).toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(' + m.c + ',0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, 6.2832); ctx.fill();
+      }
+    }
+
+    function loop(now) {
+      if (!running) return;
+      draw(true, now || 0);
+      rafId = window.requestAnimationFrame(loop);
+    }
+    function start() { if (running || reduce) return; running = true; rafId = window.requestAnimationFrame(loop); }
+    function stop() { running = false; if (rafId) window.cancelAnimationFrame(rafId); }
+
+    build();
+    draw(false, 0);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        if (visible && !document.hidden) start(); else stop();
+      }, { threshold: 0.05 }).observe(el);
+    } else { start(); }
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stop(); else if (visible) start();
+    });
+    var rt;
+    window.addEventListener('resize', function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () { build(); draw(false, 0); }, 150);
     });
   })();
-})();
-
-(() => {
-  const STORAGE_KEY = "caap_nexus_cookie_consent";
-  const banner = document.getElementById("cookieBanner");
-  const acceptBtn = document.getElementById("cookieAccept");
-  const rejectBtn = document.getElementById("cookieReject");
-  const privacyOpen = document.getElementById("cookiePrivacyOpen");
-  const privacyModal = document.getElementById("privacyModal");
-
-  if (!banner || !acceptBtn || !rejectBtn) return;
-
-  const enableOptionalScripts = () => {
-    // Coloca aquí scripts opcionales (ej. analítica) solo cuando el usuario acepte
-  };
-
-  const savedConsent = localStorage.getItem(STORAGE_KEY);
-  if (!savedConsent) {
-    banner.hidden = false;
-  } else if (savedConsent === "accepted") {
-    enableOptionalScripts();
-  }
-
-  acceptBtn.addEventListener("click", () => {
-    localStorage.setItem(STORAGE_KEY, "accepted");
-    banner.hidden = true;
-    enableOptionalScripts();
-  });
-
-  rejectBtn.addEventListener("click", () => {
-    localStorage.setItem(STORAGE_KEY, "rejected");
-    banner.hidden = true;
-  });
-
-  if (privacyOpen && privacyModal) {
-    privacyOpen.addEventListener("click", (e) => {
-      e.preventDefault();
-      privacyModal.classList.add("open");
-    });
-  }
 })();

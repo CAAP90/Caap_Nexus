@@ -453,6 +453,52 @@ html{ scroll-padding-top:84px; }
   .scene-spark{ display:none; }
 }
 
+/* ---- 10b) Remasterizado: luz, profundidad y textos nítidos (sin líneas de red) ---- */
+.scene{ container-type:inline-size; }
+.sl img{ filter:drop-shadow(0 26px 28px rgba(21,58,101,.27)) drop-shadow(0 4px 6px rgba(21,58,101,.12)); }
+.sl-laptop img{ filter:drop-shadow(0 38px 38px rgba(21,58,101,.4)) drop-shadow(0 6px 8px rgba(21,58,101,.16)); }
+
+/* Foco de luz detrás de la laptop que respira */
+.scene-spot{
+  position:absolute; left:50%; top:44%; width:66%; aspect-ratio:1.45; pointer-events:none;
+  transform:translate(-50%,-50%); mix-blend-mode:screen; filter:blur(12px);
+  background:radial-gradient(ellipse at center, rgba(255,255,255,.85), rgba(176,220,255,.32) 45%, transparent 70%);
+  animation:spotBreath 8s ease-in-out infinite;
+}
+@keyframes spotBreath{ 0%,100%{ opacity:.7; transform:translate(-50%,-50%) scale(.97); } 50%{ opacity:1; transform:translate(-50%,-50%) scale(1.05); } }
+
+/* Sombra de contacto: se achica cuando la laptop sube */
+.scene-shadow{
+  position:absolute; left:29%; width:42%; top:77.6%; height:5%; pointer-events:none; border-radius:50%;
+  background:radial-gradient(ellipse at center, rgba(10,30,70,.5), transparent 70%); filter:blur(9px);
+  animation:shadowFloat 10s ease-in-out infinite;
+}
+@keyframes shadowFloat{ 0%,100%{ transform:scaleX(1); opacity:.6; } 50%{ transform:scaleX(.9); opacity:.38; } }
+
+/* Viñeta suave: da sensación de cámara y profundidad */
+.scene-vignette{
+  position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 46%, transparent 52%, rgba(21,58,101,.2) 100%);
+}
+
+/* Textos que antes estaban dentro de la imagen: ahora nítidos y con profundidad */
+.sl-text{ --z:26px; --d:5; pointer-events:none; text-transform:uppercase; font-family:var(--font-body); color:#14284B; }
+.sl-label{ left:7.2%; top:12.4%; white-space:nowrap; font-size:11px; font-size:.93cqw; font-weight:600; letter-spacing:.3em; color:#3D5170; }
+.sl-trio{ left:3.6%; top:78.6%; display:flex; align-items:stretch; }
+.sl-trio .tr{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:.5cqw; padding:0 1.9cqw; }
+.sl-trio .tr + .tr{ border-left:1px solid rgba(20,40,75,.22); }
+.sl-trio svg{ width:2.9cqw; height:2.9cqw; min-width:22px; min-height:22px; }
+.sl-trio b{ font-size:8px; font-size:.82cqw; font-weight:800; line-height:1.18; letter-spacing:.02em; }
+.sl-tagline{ left:4.4%; top:91%; }
+.sl-tagline i{ display:block; width:4.2cqw; height:2px; margin-bottom:1.5cqw; border-radius:2px; background:linear-gradient(90deg,#18BFEF,#435CFF); }
+.sl-tagline span{ display:block; white-space:nowrap; font-size:9px; font-size:.98cqw; font-weight:600; letter-spacing:.3em; }
+@media (max-width:700px){
+  .sl-text{ display:none; }   /* en celular la escena se recorta: los textos quedarían cortados */
+}
+@media (prefers-reduced-motion:reduce){
+  .scene-spot, .scene-shadow{ animation:none; }
+}
+
 /* ---------- 11) Aviso y preferencias de cookies ---------- */
 .cookie-banner{
   position:fixed; left:50%; bottom:18px; z-index:300; width:min(calc(100% - 32px), 1040px);
