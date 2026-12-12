@@ -199,3 +199,43 @@
     });
   })();
 })();
+
+(() => {
+  const STORAGE_KEY = "caap_nexus_cookie_consent";
+  const banner = document.getElementById("cookieBanner");
+  const acceptBtn = document.getElementById("cookieAccept");
+  const rejectBtn = document.getElementById("cookieReject");
+  const privacyOpen = document.getElementById("cookiePrivacyOpen");
+  const privacyModal = document.getElementById("privacyModal");
+
+  if (!banner || !acceptBtn || !rejectBtn) return;
+
+  const enableOptionalScripts = () => {
+    // Coloca aquí scripts opcionales (ej. analítica) solo cuando el usuario acepte
+  };
+
+  const savedConsent = localStorage.getItem(STORAGE_KEY);
+  if (!savedConsent) {
+    banner.hidden = false;
+  } else if (savedConsent === "accepted") {
+    enableOptionalScripts();
+  }
+
+  acceptBtn.addEventListener("click", () => {
+    localStorage.setItem(STORAGE_KEY, "accepted");
+    banner.hidden = true;
+    enableOptionalScripts();
+  });
+
+  rejectBtn.addEventListener("click", () => {
+    localStorage.setItem(STORAGE_KEY, "rejected");
+    banner.hidden = true;
+  });
+
+  if (privacyOpen && privacyModal) {
+    privacyOpen.addEventListener("click", (e) => {
+      e.preventDefault();
+      privacyModal.classList.add("open");
+    });
+  }
+})();
