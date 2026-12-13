@@ -276,4 +276,39 @@
       rt = setTimeout(function () { build(); draw(false, 0); }, 150);
     });
   })();
+  /* ---------- 6) Pie de página: abrir la pestaña correcta y copiar el correo ---------- */
+  (function footerTools() {
+    $$('[data-tab]').forEach(function (a) {
+      a.addEventListener('click', function () {
+        var t = document.getElementById('tab-' + a.getAttribute('data-tab'));
+        if (t) t.click();
+      });
+    });
+
+    $$('[data-copy]').forEach(function (btn) {
+      var label = btn.querySelector('.copy-label');
+      var original = label ? label.textContent : '';
+
+      function done() {
+        if (!label) return;
+        label.textContent = '¡Copiado!';
+        btn.classList.add('is-copied');
+        window.setTimeout(function () { label.textContent = original; btn.classList.remove('is-copied'); }, 1800);
+      }
+      function fallback(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { if (document.execCommand('copy')) done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      btn.addEventListener('click', function () {
+        var text = btn.getAttribute('data-copy');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallback(text); });
+        } else { fallback(text); }
+      });
+    });
+  })();
 })();
