@@ -133,12 +133,46 @@ html{ scroll-padding-top:84px; }
 .projects .case-grid{
   display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth;
   padding:14px 4px 28px; margin-bottom:-6px; scrollbar-width:none; -webkit-overflow-scrolling:touch;
+  width:100vw; max-width:none; margin-left:calc(50% - 50vw); margin-right:calc(50% - 50vw);
+  padding-left:clamp(24px,5vw,82px); padding-right:clamp(24px,5vw,82px);
   outline:none;
 }
 .projects .case-grid::-webkit-scrollbar{ display:none; }
-.projects .case-card{ flex:0 0 calc((100% - 26px) / 2); scroll-snap-align:start; }
+.projects .case-grid.is-looping{ scroll-snap-type:none; scroll-behavior:auto; }
+.projects .case-card{
+  flex:0 0 calc((100% - 26px) / 2); scroll-snap-align:start;
+  transform-origin:center center;
+  transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .72s cubic-bezier(.2,.75,.2,1), box-shadow .5s ease, border-color .45s ease, filter .5s ease;
+  will-change:transform;
+}
+#caseTrack .case-card--clone::after{ content:none; }
+#caseTrack .case-card.is-focused{
+  transform:translateY(-12px) scale(1.035);
+  border-color:rgba(21,93,235,.48);
+  box-shadow:0 34px 62px -34px rgba(18,55,99,.62), 0 0 0 1px rgba(62,209,255,.24);
+  animation:case-focus-arrive .78s cubic-bezier(.2,.75,.2,1) both;
+  z-index:2;
+}
+#caseTrack .case-card.is-before-focus{ transform:perspective(1100px) rotateY(4deg) translateY(10px) scale(.96); filter:saturate(.84); }
+#caseTrack .case-card.is-after-focus{ transform:perspective(1100px) rotateY(-4deg) translateY(10px) scale(.96); filter:saturate(.84); }
+#caseTrack .case-card.is-focused:hover{ transform:translateY(-15px) scale(1.04); }
+#caseTrack .case-card.is-before-focus:hover,
+#caseTrack .case-card.is-after-focus:hover{ transform:translateY(3px) scale(.98); }
+@keyframes case-focus-arrive{
+  0%{ transform:translateY(18px) scale(.94) rotateX(5deg); opacity:.72; }
+  65%{ transform:translateY(-15px) scale(1.045) rotateX(0); opacity:1; }
+  100%{ transform:translateY(-12px) scale(1.035) rotateX(0); opacity:1; }
+}
 @media (max-width:760px){
   .projects .case-card{ flex-basis:88%; }
+  #caseTrack .case-card.is-focused{ transform:translateY(-6px) scale(1.018); }
+  #caseTrack .case-card.is-before-focus{ transform:translateY(4px) scale(.975); }
+  #caseTrack .case-card.is-after-focus{ transform:translateY(4px) scale(.975); }
+  @keyframes case-focus-arrive{
+    0%{ transform:translateY(12px) scale(.96); opacity:.72; }
+    65%{ transform:translateY(-9px) scale(1.025); opacity:1; }
+    100%{ transform:translateY(-6px) scale(1.018); opacity:1; }
+  }
 }
 .case-nav{
   position:relative; z-index:1; display:flex; align-items:center; justify-content:center; gap:20px; margin-top:6px;
@@ -159,6 +193,19 @@ html{ scroll-padding-top:84px; }
   background:rgba(21,93,235,.22); transition:width .3s ease, background .3s ease;
 }
 .case-dot.is-active{ width:28px; border-radius:6px; background:var(--grad); }
+.case-auto-toggle{
+  width:42px; height:42px; display:grid; place-items:center; padding:0;
+  border:1px solid var(--nx-border-soft); border-radius:50%; background:var(--nx-surface);
+  color:var(--blue); cursor:pointer; box-shadow:0 12px 24px -16px rgba(21,58,101,.5);
+  transition:transform .25s ease,background .25s ease,color .25s ease,border-color .25s ease;
+}
+.case-auto-toggle svg{ width:15px; height:15px; }
+.case-auto-toggle:hover{ transform:translateY(-2px); background:var(--grad); color:#fff; border-color:transparent; }
+.case-auto-play{ display:none; }
+.case-auto-toggle.is-paused .case-auto-play{ display:block; }
+.case-auto-toggle.is-paused .case-auto-pause{ display:none; }
+.case-auto-toggle:focus-visible{ outline:3px solid rgba(21,93,235,.45); outline-offset:3px; }
+.case-auto-toggle[hidden]{ display:none; }
 
 /* ---------- 6) Nosotros + Preguntas frecuentes ---------- */
 .about-faq{ position:relative; z-index:1; margin-top:clamp(52px,7vw,88px); padding-top:clamp(40px,5vw,60px); border-top:1px solid var(--nx-border-soft); }
@@ -185,6 +232,7 @@ html{ scroll-padding-top:84px; }
 @media (prefers-reduced-motion:reduce){
   .svc-panel, .kb-card--active{ animation:none; }
   .projects .case-grid{ scroll-behavior:auto; }
+  .projects .case-card{ transition:none; transform:none !important; }
 }
 
 /* ---------- 8) Teléfono del inventario: pantalla de escáner animada ----------
@@ -445,7 +493,7 @@ html{ scroll-padding-top:84px; }
 /* Celular: se acerca a la laptop para que se lea */
 @media (max-width:700px){
   .scene-wrap{ border-radius:20px; }
-  .scene{ width:172%; margin-left:-36%; }
+  .scene.scene-photo{ width:100%; margin-left:0; }
   .scene-spark:nth-of-type(n+7){ display:none; }
 }
 @media (prefers-reduced-motion:reduce){
@@ -750,7 +798,7 @@ a.fc-item:hover{ color:#fff; }
   .site-header .header-inner,
   .site-header.scrolled .header-inner{
     position:relative; border:1px solid transparent;
-    background:linear-gradient(135deg, rgba(9,27,66,.95) 0%, rgba(16,50,112,.93) 55%, rgba(14,86,128,.92) 100%);
+    background:linear-gradient(135deg, rgba(38,58,86,.95) 0%, rgba(53,83,112,.93) 55%, rgba(69,113,132,.92) 100%);
     -webkit-backdrop-filter:blur(18px) saturate(1.5); backdrop-filter:blur(18px) saturate(1.5);
     box-shadow:0 22px 48px -22px rgba(8,25,60,.75), inset 0 1px 0 rgba(255,255,255,.22);
   }
@@ -782,8 +830,8 @@ a.fc-item:hover{ color:#fff; }
   html body .site-header .header-inner{
     width:min(1140px, calc(100% - 32px)); max-width:none !important; margin:0 auto !important;
     padding:10px 12px 10px 22px !important; border-radius:100px !important;
-    background:linear-gradient(120deg, #17294C 0%, #21457A 52%, #2B6C94 100%) !important;
-    border:1px solid rgba(130,205,255,.4) !important;
+    background:linear-gradient(120deg, #2D405D 0%, #3A5B7A 52%, #4B7B91 100%) !important;
+    border:1px solid rgba(168,207,232,.52) !important;
     -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
     box-shadow:0 18px 40px -16px rgba(8,25,60,.8), 0 0 0 1px rgba(8,25,60,.55), inset 0 1px 0 rgba(255,255,255,.28) !important;
     transition:box-shadow .35s ease;
