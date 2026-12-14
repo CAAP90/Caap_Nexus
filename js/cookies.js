@@ -26,14 +26,21 @@
   var listeners = [];
 
   /* ---------- almacenamiento ---------- */
+  function isCurrent(data) {
+    if (!data || data.v !== VERSION || !data.ts) return false;
+    var savedAt = Date.parse(data.ts);
+    var now = Date.now();
+    return !isNaN(savedAt) && savedAt <= now && (now - savedAt) < DAYS * 86400000;
+  }
+
   function read() {
     try {
       var raw = window.localStorage.getItem(KEY);
-      if (raw) { var d = JSON.parse(raw); if (d && d.v === VERSION) return d; }
+      if (raw) { var d = JSON.parse(raw); if (isCurrent(d)) return d; }
     } catch (e) {}
     var m = document.cookie.match(new RegExp('(?:^|; )' + COOKIE + '=([^;]*)'));
     if (m) {
-      try { var c = JSON.parse(decodeURIComponent(m[1])); if (c && c.v === VERSION) return c; } catch (e2) {}
+      try { var c = JSON.parse(decodeURIComponent(m[1])); if (isCurrent(c)) return c; } catch (e2) {}
     }
     return null;
   }

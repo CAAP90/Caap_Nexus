@@ -412,11 +412,6 @@ document.addEventListener('DOMContentLoaded', () => {
           if (entry.isIntersecting) { promoPlayer.classList.add('tv-on'); tvObserver.disconnect(); }
         });
       }, { threshold: 0.45 });
-      const tvObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) { promoPlayer.classList.add('tv-on'); tvObserver.disconnect(); }
-        });
-      }, { threshold: 0.45 });
       const videoTarget = document.getElementById('video') || promoPlayer;
       tvObserver.observe(videoTarget);
     }
@@ -463,44 +458,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { threshold: 0.25 });
     videoObserver.observe(scanVideo);
   }
-
-  /* ============ AVISO DE COOKIES (SIEMPRE AL INGRESAR) ============ */
-  const cookieBanner = document.getElementById('cookieBanner');
-  const cookieAccept = document.getElementById('cookieAccept');
-  const cookieReject = document.getElementById('cookieReject');
-  const cookiePrivacyOpen = document.getElementById('cookiePrivacyOpen');
-
-  if (cookieBanner && cookieAccept && cookieReject) {
-    const enableOptionalScripts = () => {
-      // Agrega aquí scripts opcionales (ej. analítica) si deseas activarlos al aceptar
-    };
-
-    // Mostrar siempre al abrir o recargar la página
-    cookieBanner.hidden = false;
-
-    cookieAccept.addEventListener('click', () => {
-      cookieBanner.hidden = true;
-      enableOptionalScripts();
-    });
-
-    cookieReject.addEventListener('click', () => {
-      cookieBanner.hidden = true;
-    });
-
-    if (cookiePrivacyOpen && privacyModal) {
-      cookiePrivacyOpen.addEventListener('click', (e) => {
-        e.preventDefault();
-        privacyModal.classList.add('open');
-        history.pushState({ privacyModal: true }, '');
-      });
-    }
-  }
-    const cookieReopenBtn = document.getElementById('cookieReopenBtn');
-    if (cookieReopenBtn) {
-      cookieReopenBtn.addEventListener('click', () => {
-        cookieBanner.hidden = false;
-      });
-    }
 
 });
 
