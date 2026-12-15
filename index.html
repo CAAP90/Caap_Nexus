@@ -25,8 +25,8 @@
 <!-- Tipografía única: Plus Jakarta Sans (reemplaza Inter, Space Grotesk, JetBrains Mono y Bodoni Moda) -->
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
-<link rel="stylesheet" href="css/style.css?v=20261210">
-<link rel="stylesheet" href="css/simplificacion.css?v=20261214-5">
+<link rel="stylesheet" href="css/style.css?v=20261215-1">
+<link rel="stylesheet" href="css/simplificacion.css?v=20261215-4">
 <noscript><style>.svc-panel[hidden]{display:block}</style></noscript>
 <script type="application/ld+json">
 {
@@ -194,6 +194,7 @@
 
 <!-- ===== SERVICIOS + ERP (con pestañas) ===== -->
 <section class="section services" id="servicios">
+  <span class="section-light-divider" aria-hidden="true"></span>
   <div class="section-head" data-reveal>
     <p class="eyebrow">Lo que hacemos</p>
     <h2 class="section-title">Soluciones digitales que trabajan por ti</h2>
@@ -334,6 +335,7 @@
 
 <!-- ===== INVENTARIO COMPLEMENTADO ===== -->
 <section class="section inventory" id="inventario">
+  <span class="section-light-divider" aria-hidden="true"></span>
   <div class="section-head" data-reveal>
     <p class="eyebrow"><span class="eyebrow-dot"></span> Nuevo · Inventario complementado</p>
     <h2 class="section-title">Tu bodega bajo control, desde el computador o el celular</h2>
@@ -425,6 +427,7 @@
 
 <!-- ===== CASOS DE ÉXITO (carrusel) ===== -->
 <section class="section projects" id="proyectos">
+  <span class="section-light-divider" aria-hidden="true"></span>
   <div class="section-head" data-reveal>
     <p class="eyebrow">Resultados reales</p>
     <h2 class="section-title">Casos de éxito en nuestros clientes</h2>
@@ -444,9 +447,10 @@
     </div>
   </div>
 
-  <div class="case-grid" id="caseTrack" data-reveal tabindex="0" aria-label="Casos de éxito, desliza para ver más">
+  <div class="case-grid" aria-label="Casos de éxito">
 
     <article class="case-card">
+      <span class="case-card-aura" aria-hidden="true"></span>
       <div class="case-head">
         <div class="case-logo"><img src="assets/img/proyectos/logos/marvin.webp" alt="Logo Marvin Remodelaciones" loading="lazy" decoding="async"></div>
         <div>
@@ -465,6 +469,7 @@
     </article>
 
     <article class="case-card">
+      <span class="case-card-aura" aria-hidden="true"></span>
       <div class="case-head">
         <div class="case-logo case-logo--light"><img src="assets/img/proyectos/logos/fisioderma.webp" alt="Logo Fisioderma" loading="lazy" decoding="async"></div>
         <div>
@@ -483,6 +488,7 @@
     </article>
 
     <article class="case-card">
+      <span class="case-card-aura" aria-hidden="true"></span>
       <div class="case-head">
         <div class="case-logo"><img src="assets/img/proyectos/logos/divinita.webp" alt="Logo Divinita" loading="lazy" decoding="async"></div>
         <div>
@@ -501,6 +507,7 @@
     </article>
 
     <article class="case-card">
+      <span class="case-card-aura" aria-hidden="true"></span>
       <div class="case-head">
         <div class="case-logo"><img src="assets/img/proyectos/logos/nueva-moda.webp" alt="Logo Nueva Moda" loading="lazy" decoding="async"></div>
         <div>
@@ -520,23 +527,11 @@
 
   </div>
 
-  <div class="case-nav">
-    <button type="button" class="case-arrow" id="casePrev" aria-label="Caso anterior">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-    </button>
-    <div class="case-dots" id="caseDots"></div>
-    <button type="button" class="case-arrow" id="caseNext" aria-label="Caso siguiente">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-    </button>
-    <button type="button" class="case-auto-toggle" id="caseAutoToggle" aria-label="Pausar carrusel automático" aria-pressed="false" title="Pausar movimiento automático" hidden>
-      <svg class="case-auto-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM15 5h4v14h-4z"/></svg>
-      <svg class="case-auto-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8v14.4a.8.8 0 0 0 1.2.7l11-7.2a.8.8 0 0 0 0-1.4l-11-7.2a.8.8 0 0 0-1.2.7z"/></svg>
-    </button>
-  </div>
 </section>
 
 <!-- ===== NOSOTROS + PREGUNTAS FRECUENTES ===== -->
 <section class="section about" id="nosotros">
+  <span class="section-light-divider" aria-hidden="true"></span>
   <div class="about-grid">
     <div class="about-text" data-reveal>
       <p class="eyebrow">Nosotros</p>
@@ -605,6 +600,7 @@
 
 <!-- ===== CONTACTO ===== -->
 <section class="section contact" id="contacto">
+  <span class="section-light-divider" aria-hidden="true"></span>
   <div class="contact-grid">
     <div class="contact-text" data-reveal>
       <p class="eyebrow">Contacto</p>
@@ -804,6 +800,6 @@
 
 <script src="js/app.js?v=20261214-5"></script>
 <script src="js/cookies.js?v=20261214-1" defer></script>
-<script src="js/extras.js?v=20261214-4" defer></script>
+<script src="js/extras.js?v=20261215-3" defer></script>
 </body>
 </html>
