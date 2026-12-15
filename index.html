@@ -25,7 +25,7 @@
 <!-- Tipografía única: Plus Jakarta Sans (reemplaza Inter, Space Grotesk, JetBrains Mono y Bodoni Moda) -->
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
-<link rel="stylesheet" href="css/style.css?v=20261215-1">
+<link rel="stylesheet" href="css/style.css?v=20261215-2">
 <link rel="stylesheet" href="css/simplificacion.css?v=20261215-4">
 <noscript><style>.svc-panel[hidden]{display:block}</style></noscript>
 <script type="application/ld+json">
@@ -609,21 +609,31 @@
         Cuéntanos qué necesitas y te respondemos directo por WhatsApp.
       </p>
       <div class="contact-info">
-        <a href="https://wa.me/573224178831" target="_blank" class="contact-item">
-          <span class="ci-label">WhatsApp</span>
-          <span class="ci-value">+57 322 417 8831</span>
+        <a href="https://wa.me/573224178831" target="_blank" rel="noopener" class="contact-item">
+          <span class="contact-icon contact-icon--wa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4.1A8 8 0 1 1 20 11.5Z"/><path d="M9 9.2c.4 2.4 2.2 4.2 4.7 4.8l1.1-1.1 2 .9c-.2 1.2-1.1 1.9-2.3 1.9-3.6-.3-6.3-3-6.7-6.4 0-1.1.8-2.1 1.9-2.2l.9 2-1.6.1Z"/></svg></span>
+          <span class="contact-item-copy"><span class="ci-label">WhatsApp</span><span class="ci-value">+57 322 417 8831</span><span class="ci-hint">Hablemos directamente</span></span>
+          <span class="contact-item-arrow" aria-hidden="true">↗</span>
         </a>
         <a href="mailto:cristianaponte77@gmail.com" class="contact-item">
-          <span class="ci-label">Correo</span>
-          <span class="ci-value">cristianaponte77@gmail.com</span>
+          <span class="contact-icon contact-icon--mail" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></span>
+          <span class="contact-item-copy"><span class="ci-label">Correo</span><span class="ci-value">cristianaponte77@gmail.com</span><span class="ci-hint">Cuéntanos por email</span></span>
+          <span class="contact-item-arrow" aria-hidden="true">↗</span>
         </a>
       </div>
     </div>
 
     <form class="contact-form" id="contactForm" data-reveal>
+      <div class="contact-form-heading">
+        <div>
+          <p class="contact-form-kicker"><span aria-hidden="true"></span> PROYECTO A TU MEDIDA</p>
+          <h3>Cuéntanos tu idea</h3>
+        </div>
+        <span class="contact-form-step" aria-hidden="true">01 <i>/ 01</i></span>
+      </div>
+      <p class="contact-form-note">Déjanos unos datos y continuamos la conversación por WhatsApp.</p>
       <div class="form-row">
         <label for="cf-name">Nombre</label>
-        <input type="text" id="cf-name" required placeholder="Tu nombre">
+        <input type="text" id="cf-name" name="name" autocomplete="name" required placeholder="Tu nombre">
       </div>
       <div class="form-row">
         <label for="cf-service">Servicio de interés</label>
@@ -639,9 +649,9 @@
       </div>
       <div class="form-row">
         <label for="cf-message">Mensaje</label>
-        <textarea id="cf-message" rows="4" required placeholder="Cuéntanos brevemente qué necesitas..."></textarea>
+        <textarea id="cf-message" name="message" rows="3" required placeholder="Cuéntanos brevemente qué necesitas..."></textarea>
       </div>
-      <button type="submit" class="btn btn-primary btn-full">Enviar por WhatsApp</button>
+      <button type="submit" class="btn btn-primary btn-full">Enviar por WhatsApp <span aria-hidden="true">↗</span></button>
     </form>
   </div>
 </section>
