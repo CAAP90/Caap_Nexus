@@ -7,7 +7,7 @@
 
   var KEY = 'caapnexus_cookie_consent';
   var COOKIE = 'cn_cookie_consent';
-  var VERSION = 1;               // súbelo si cambias las categorías: vuelve a preguntar a todos
+  var VERSION = 2;               // versión 2: actualiza el consentimiento con la analítica aún no configurada
   var DAYS = 365;
 
   // Para activar Google Analytics solo con consentimiento, escribe aquí tu ID (ej. 'G-XXXXXXXXXX').
@@ -100,7 +100,7 @@
   }
 
   function decide(analytics) {
-    var data = write(analytics);
+    var data = write(analytics && !!GA_ID);
     apply(data);
     hideBanner();
     closeModal();

@@ -1222,7 +1222,7 @@ button{ font-family:inherit; cursor:pointer; }
 /* ---------- Hero principal: demo real del producto ---------- */
 .hero-visual{
   position:absolute; z-index:0; top:0; right:0; width:min(58vw,1060px); height:100%;
-  background-image:linear-gradient(90deg,rgba(9,18,57,.5) 0%,rgba(9,18,57,.12) 48%,transparent 78%),url('../assets/img/caap-nexus-workspace.png');
+  background-image:linear-gradient(90deg,rgba(9,18,57,.5) 0%,rgba(9,18,57,.12) 48%,transparent 78%),url('../assets/img/caap-nexus-workspace.webp');
   background-size:cover; background-position:center;
   -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.12) 12%,rgba(0,0,0,.72) 38%,#000 62%);
   mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.12) 12%,rgba(0,0,0,.72) 38%,#000 62%);
@@ -1309,7 +1309,7 @@ button{ font-family:inherit; cursor:pointer; }
 @media (max-width:600px){
   .hero-visual{
     top:0; right:-4%; width:108%; height:62%; opacity:.48; animation:none;
-    background-image:linear-gradient(180deg,rgba(9,18,57,.22) 0%,rgba(9,18,57,.48) 60%,rgba(9,18,57,.92) 100%),url('../assets/img/caap-nexus-workspace.png');
+    background-image:linear-gradient(180deg,rgba(9,18,57,.22) 0%,rgba(9,18,57,.48) 60%,rgba(9,18,57,.92) 100%),url('../assets/img/caap-nexus-workspace.webp');
     background-position:center 42%;
     -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.76) 52%,transparent 100%);
     mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.76) 52%,transparent 100%);
